@@ -3,7 +3,7 @@ import {
     SUPPORTED_LANGS,
     LANGUAGE_META,
     I18N
-} from "./i18n.js?v=20261215a";
+} from "./i18n.js?v=20261215b";
 
 const STORAGE_KEY = "farm_hatch_partner_calc_v10";
 
@@ -64,6 +64,9 @@ const MODES = {
         creatureType: "farm"
     }
 };
+
+// 重置後固定回到普通耕種頁面
+const RESET_MODE = "farm";
 
 const DEFAULT_DATA = {
     mode: "hatch",
@@ -862,6 +865,7 @@ class PartnerCalculator {
 
         this.appData = this.clone(DEFAULT_DATA);
         this.appData.lang = currentLang;
+        this.appData.mode = RESET_MODE;
 
         this.editingMemberId = null;
         this.closeDetail();
