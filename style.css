@@ -100,6 +100,39 @@ button {
     position: relative;
 }
 
+/* ---------- 開場動畫 ---------- */
+
+.splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    background: radial-gradient(circle at 50% 45%, var(--dusk-3), #160a26 70%);
+    animation: splashOut 0.4s ease-in 1s forwards;
+}
+
+.splash img {
+    width: min(78vw, 62vh, 460px);
+    height: auto;
+    animation: splashIn 0.45s ease-out both;
+}
+
+@keyframes splashIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+@keyframes splashOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
 /* ---------- 標題 ---------- */
 
 .title-row {
@@ -144,6 +177,15 @@ button {
         linear-gradient(180deg, #8a3a78 0%, var(--dusk-3) 45%, var(--dusk-2) 100%);
     box-shadow: inset 0 -3px 0 rgba(20, 6, 32, 0.35), 0 4px 0 #1c0d2e, 0 8px 16px rgba(10, 2, 20, 0.45);
     transform: rotate(2deg);
+    transition: filter 0.15s;
+}
+
+.title-credit:hover {
+    filter: brightness(1.15);
+}
+
+.title-credit:focus-visible {
+    box-shadow: var(--ring);
 }
 
 .title-credit-star {
@@ -616,6 +658,25 @@ footer p {
     margin: 0;
 }
 
+.footer-logo-btn {
+    padding: 4px 2px;
+    border: 0;
+    color: var(--coin);
+    font: inherit;
+    font-weight: 900;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+    background: transparent;
+}
+
+.footer-logo-btn:hover {
+    color: var(--coin-light);
+}
+
+.footer-logo-btn:focus-visible {
+    border-radius: 4px;
+}
+
 .dev-contact {
     display: grid;
     justify-items: center;
@@ -735,6 +796,172 @@ dialog::backdrop {
     background: var(--berry);
     box-shadow: inset 0 -4px 0 var(--berry-deep);
     text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* 大佬群 Logo 視窗 */
+.logo-dialog {
+    width: min(520px, calc(100vw - 12px));
+    max-width: none;
+    max-height: calc(100vh - 12px);
+    max-height: calc(100dvh - 12px);
+    padding: 0;
+    border: 1.5px solid rgba(255, 200, 61, 0.55);
+    border-radius: 20px;
+    color: var(--parchment);
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, var(--dusk-2), var(--dusk) 75%);
+    box-shadow: var(--shadow);
+}
+
+.logo-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-dialog::backdrop {
+    background: rgba(12, 3, 22, 0.75);
+}
+
+.logo-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 6px 0 16px;
+}
+
+.logo-title {
+    margin: 0;
+    color: var(--coin);
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.logo-close {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 14px;
+    color: var(--parchment);
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1;
+    background: transparent;
+}
+
+.logo-close:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* 不能寫成 flex: 1，起始高度為 0 時 iPhone Safari 會把內容壓扁 */
+.logo-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 4px 10px 12px;
+    overflow: auto;
+}
+
+/* 容器固定為正方形：熱區百分比永遠對齊 logo，切換隊伍時按鈕列也不會移位 */
+.logo-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(100%, calc(100vh - 90px));
+    width: min(100%, calc(100dvh - 90px));
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+.logo-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 90px);
+    max-height: calc(100dvh - 90px);
+    object-fit: contain;
+}
+
+.logo-stage.is-team img {
+    max-height: calc(100vh - 170px);
+    max-height: calc(100dvh - 170px);
+    border-radius: 14px;
+}
+
+.logo-spot {
+    position: absolute;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+/* 依 mark.webp 實際量測的徽章範圍（含名稱橫幅） */
+.logo-spot[data-team="0"] { left: 6.1%; top: 12.5%; width: 39.3%; height: 20.4%; }
+.logo-spot[data-team="1"] { left: 54.9%; top: 12.5%; width: 40.7%; height: 19.6%; }
+.logo-spot[data-team="2"] { left: 1.7%; top: 68.3%; width: 47.6%; height: 19.6%; }
+.logo-spot[data-team="3"] { left: 53.9%; top: 68.3%; width: 43.1%; height: 19.1%; }
+
+.logo-spot:focus-visible {
+    border-color: #5fe3ff;
+    background: rgba(95, 227, 255, 0.22);
+    box-shadow: none;
+}
+
+/* 觸控裝置點擊後 hover 會殘留，只在有滑鼠時套用 */
+@media (hover: hover) {
+    .logo-spot:hover {
+        border-color: #5fe3ff;
+        background: rgba(95, 227, 255, 0.22);
+    }
+}
+
+.logo-hint {
+    margin: 4px 0 8px;
+    color: rgba(255, 243, 212, 0.7);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.logo-hint.is-hidden {
+    visibility: hidden;
+}
+
+.logo-tabs {
+    display: grid;
+    grid-template-columns: 1.15fr 0.8fr 0.85fr 1.45fr 1fr;
+    gap: 5px;
+}
+
+.logo-tabs button {
+    min-width: 0;
+    min-height: 44px;
+    padding: 4px 2px;
+    border: 0;
+    border-radius: 12px;
+    color: var(--parchment);
+    font-size: 14px;
+    font-weight: 900;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.logo-tabs button[aria-selected="true"] {
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--coin-light), var(--coin));
+    box-shadow: inset 0 -3px 0 var(--coin-deep);
+}
+
+.logo-tabs button:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--dusk), 0 0 0 2px #5fe3ff;
+}
+
+@media (max-width: 360px) {
+    .logo-tabs button {
+        font-size: 12px;
+    }
 }
 
 .top-bar {
@@ -980,5 +1207,10 @@ dialog::backdrop {
     *::before,
     *::after {
         transition-duration: 0.01ms !important;
+    }
+
+    .splash,
+    .splash img {
+        animation-duration: 0.01s;
     }
 }

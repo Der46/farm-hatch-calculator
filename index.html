@@ -15,24 +15,27 @@
     <link rel="icon" type="image/png" href="./assets/favicon-64.png">
     <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
     <meta name="theme-color" content="#2e1a47">
+    <link rel="preload" as="image" href="mark.webp" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Chiron+GoRound+TC:wght@500;700;900&display=swap">
-    <link rel="stylesheet" href="./style.css?v=20261124b">
+    <link rel="stylesheet" href="./style.css?v=20261215a">
 </head>
 
 <body>
+    <div class="splash" id="splash" aria-hidden="true"><img src="mark.webp" alt="" width="480" height="480"></div>
+
     <div class="app">
         <header class="title-row">
             <select id="languageSelect" class="language-select" aria-label="Language"></select>
 
             <h1 class="title" id="pageTitle">孵化夥伴</h1>
-            <p class="title-credit">
+            <button class="title-credit" type="button" aria-haspopup="dialog" data-open-logo>
                 <span class="title-credit-star" aria-hidden="true">★</span>
-                <span data-i18n="app.credit">大佬群CSL製作</span>
+                <span data-i18n="app.credit">大佬群製作</span>
                 <span class="title-credit-star" aria-hidden="true">★</span>
-            </p>
+            </button>
         </header>
 
         <main>
@@ -104,7 +107,11 @@
                     href="https://line.me/ti/g2/vFTIlDhsyEN9wo0SYbIpDBL9AsHbK-mbHTS5YA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default"
                     target="_blank" rel="noopener noreferrer" data-i18n="app.contactLink">加入 LINE 群組後標記 @CSL</a>
             </p>
-            <p class="footer-copy" data-i18n="app.footer">© {year} 大佬群CSL製作</p>
+            <p class="footer-copy">
+                <span data-i18n="app.footerBefore">Copyright © {year}</span>
+                <button class="footer-logo-btn" type="button" aria-haspopup="dialog" data-open-logo>大佬群</button>
+                <span data-i18n="app.footerAfter">製作</span>
+            </p>
         </footer>
 
     </div>
@@ -194,7 +201,11 @@
                         href="https://line.me/ti/g2/vFTIlDhsyEN9wo0SYbIpDBL9AsHbK-mbHTS5YA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default"
                         target="_blank" rel="noopener noreferrer" data-i18n="app.contactLink">加入 LINE 群組後標記 @CSL</a>
                 </p>
-                <p class="footer-copy" data-i18n="app.footer">© {year} 大佬群CSL製作</p>
+                <p class="footer-copy">
+                    <span data-i18n="app.footerBefore">Copyright © {year}</span>
+                    <button class="footer-logo-btn" type="button" aria-haspopup="dialog" data-open-logo>大佬群</button>
+                    <span data-i18n="app.footerAfter">製作</span>
+                </p>
             </footer>
         </div>
     </dialog>
@@ -208,7 +219,33 @@
         </form>
     </dialog>
 
-    <script type="module" src="./app.js?v=20261124b"></script>
+    <dialog class="logo-dialog" id="logoDialog" closedby="any" aria-labelledby="logoDialogTitle">
+        <div class="logo-head">
+            <h1 class="logo-title" id="logoDialogTitle">大佬群</h1>
+            <button class="logo-close" type="button" id="logoCloseBtn" aria-label="關閉" data-i18n-aria-label="logo.close">✕</button>
+        </div>
+        <div class="logo-body">
+            <div class="logo-stage" id="logoPanel" role="tabpanel" aria-labelledby="logoTab0">
+                <img id="mkImg" src="mark.webp" alt="大佬群" decoding="async">
+                <div class="logo-spots" id="logoSpots">
+                    <button class="logo-spot" type="button" data-team="0" aria-label="CM大佬群"></button>
+                    <button class="logo-spot" type="button" data-team="1" aria-label="SOF大佬群"></button>
+                    <button class="logo-spot" type="button" data-team="2" aria-label="Gangster大佬群"></button>
+                    <button class="logo-spot" type="button" data-team="3" aria-label="CM.B大佬群"></button>
+                </div>
+            </div>
+            <p class="logo-hint" id="logoHint" data-i18n="logo.hint">點選隊伍查看</p>
+            <div class="logo-tabs" id="logoTabs" role="tablist" aria-labelledby="logoDialogTitle">
+                <button type="button" role="tab" id="logoTab0" aria-controls="logoPanel" aria-selected="true" data-team="-1">大佬群</button>
+                <button type="button" role="tab" id="logoTab1" aria-controls="logoPanel" aria-selected="false" tabindex="-1" data-team="0">CM</button>
+                <button type="button" role="tab" id="logoTab2" aria-controls="logoPanel" aria-selected="false" tabindex="-1" data-team="1">SOF</button>
+                <button type="button" role="tab" id="logoTab3" aria-controls="logoPanel" aria-selected="false" tabindex="-1" data-team="2">Gangster</button>
+                <button type="button" role="tab" id="logoTab4" aria-controls="logoPanel" aria-selected="false" tabindex="-1" data-team="3">CM.B</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script type="module" src="./app.js?v=20261215a"></script>
 </body>
 
 </html>

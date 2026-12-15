@@ -55,10 +55,15 @@ export const I18N = {
     "zh-Hant": {
         app: {
             documentTitle: "耕種孵化夥伴計算機",
-            footer: "© {year} 大佬群CSL製作",
-            credit: "大佬群CSL製作",
+            footerBefore: "Copyright © {year}",
+            footerAfter: "製作",
+            credit: "大佬群製作",
             contact: "有問題或建議？聯絡網頁開發者",
             contactLink: "加入 LINE 群組後標記 @CSL"
+        },
+        logo: {
+            hint: "點選隊伍查看",
+            close: "關閉"
         },
         settings: {
             title: "關卡設定",
@@ -132,10 +137,15 @@ export const I18N = {
     en: {
         app: {
             documentTitle: "Partner Calculator",
-            footer: "© {year} Made by 大佬群CSL",
-            credit: "Made by 大佬群CSL",
+            footerBefore: "Copyright © {year} Made by",
+            footerAfter: "",
+            credit: "Made by 大佬群",
             contact: "Questions or ideas? Contact the developer",
             contactLink: "Join the LINE group and tag @CSL"
+        },
+        logo: {
+            hint: "Tap a team to view it",
+            close: "Close"
         },
         settings: {
             title: "Stage Settings",
@@ -209,10 +219,15 @@ export const I18N = {
     vi: {
         app: {
             documentTitle: "Máy tính Đồng Đội",
-            footer: "© {year} Thực hiện bởi 大佬群CSL",
-            credit: "Thực hiện bởi 大佬群CSL",
+            footerBefore: "Copyright © {year} Thực hiện bởi",
+            footerAfter: "",
+            credit: "Thực hiện bởi 大佬群",
             contact: "Có câu hỏi hoặc góp ý? Liên hệ nhà phát triển",
             contactLink: "Vào nhóm LINE rồi gắn thẻ @CSL"
+        },
+        logo: {
+            hint: "Chạm vào một đội để xem",
+            close: "Đóng"
         },
         settings: {
             title: "Cài đặt ải",
@@ -286,10 +301,15 @@ export const I18N = {
     ja: {
         app: {
             documentTitle: "パートナー計算機",
-            footer: "© {year} 制作：大佬群CSL",
-            credit: "大佬群CSL制作",
+            footerBefore: "Copyright © {year}",
+            footerAfter: "制作",
+            credit: "大佬群制作",
             contact: "ご質問・ご要望はWeb開発者まで",
             contactLink: "LINEグループに参加して @CSL をメンション"
+        },
+        logo: {
+            hint: "チームをタップして表示",
+            close: "閉じる"
         },
         settings: {
             title: "ステージ設定",
@@ -363,10 +383,15 @@ export const I18N = {
     ko: {
         app: {
             documentTitle: "파트너 계산기",
-            footer: "© {year} 제작: 大佬群CSL",
-            credit: "大佬群CSL 제작",
+            footerBefore: "Copyright © {year}",
+            footerAfter: "제작",
+            credit: "大佬群 제작",
             contact: "문의나 제안은 웹 개발자에게",
             contactLink: "LINE 그룹에 참여한 뒤 @CSL 태그"
+        },
+        logo: {
+            hint: "팀을 눌러 확인하세요",
+            close: "닫기"
         },
         settings: {
             title: "스테이지 설정",
@@ -440,10 +465,15 @@ export const I18N = {
     th: {
         app: {
             documentTitle: "เครื่องคิดเลขพาร์ทเนอร์",
-            footer: "© {year} จัดทำโดย 大佬群CSL",
-            credit: "จัดทำโดย 大佬群CSL",
+            footerBefore: "Copyright © {year} จัดทำโดย",
+            footerAfter: "",
+            credit: "จัดทำโดย 大佬群",
             contact: "มีคำถามหรือข้อเสนอแนะ? ติดต่อผู้พัฒนาเว็บ",
             contactLink: "เข้ากลุ่ม LINE แล้วแท็ก @CSL"
+        },
+        logo: {
+            hint: "แตะที่ทีมเพื่อดู",
+            close: "ปิด"
         },
         settings: {
             title: "ตั้งค่าด่าน",
@@ -517,10 +547,15 @@ export const I18N = {
     id: {
         app: {
             documentTitle: "Kalkulator Partner",
-            footer: "© {year} Dibuat oleh 大佬群CSL",
-            credit: "Dibuat oleh 大佬群CSL",
+            footerBefore: "Copyright © {year} Dibuat oleh",
+            footerAfter: "",
+            credit: "Dibuat oleh 大佬群",
             contact: "Ada pertanyaan atau saran? Hubungi pengembang",
             contactLink: "Gabung grup LINE lalu tag @CSL"
+        },
+        logo: {
+            hint: "Ketuk tim untuk melihat",
+            close: "Tutup"
         },
         settings: {
             title: "Pengaturan Level",
@@ -594,10 +629,15 @@ export const I18N = {
     es: {
         app: {
             documentTitle: "Calculadora de Socios",
-            footer: "© {year} Creado por 大佬群CSL",
-            credit: "Creado por 大佬群CSL",
+            footerBefore: "Copyright © {year} Creado por",
+            footerAfter: "",
+            credit: "Creado por 大佬群",
             contact: "¿Dudas o ideas? Contacta al desarrollador",
             contactLink: "Únete al grupo de LINE y etiqueta a @CSL"
+        },
+        logo: {
+            hint: "Toca un equipo para verlo",
+            close: "Cerrar"
         },
         settings: {
             title: "Configuración de etapa",
@@ -671,10 +711,15 @@ export const I18N = {
     "pt-BR": {
         app: {
             documentTitle: "Calculadora de Parceiros",
-            footer: "© {year} Criado por 大佬群CSL",
-            credit: "Criado por 大佬群CSL",
+            footerBefore: "Copyright © {year} Criado por",
+            footerAfter: "",
+            credit: "Criado por 大佬群",
             contact: "Dúvidas ou ideias? Fale com o desenvolvedor",
             contactLink: "Entre no grupo do LINE e marque @CSL"
+        },
+        logo: {
+            hint: "Toque num time para ver",
+            close: "Fechar"
         },
         settings: {
             title: "Configurações da fase",

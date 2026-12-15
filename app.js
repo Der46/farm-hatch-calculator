@@ -3,9 +3,21 @@ import {
     SUPPORTED_LANGS,
     LANGUAGE_META,
     I18N
-} from "./i18n.js?v=20261124b";
+} from "./i18n.js?v=20261215a";
 
 const STORAGE_KEY = "farm_hatch_partner_calc_v10";
+
+const LOGO_VIEW = { src: "mark.webp", alt: "大佬群" };
+
+// 順序對應 index.html 的 data-team（0～3）
+const TEAM_VIEWS = [
+    { src: "team-cm.webp", alt: "CM大佬群" },
+    { src: "team-sof.webp", alt: "SOF大佬群" },
+    { src: "team-gangster.webp", alt: "Gangster大佬群" },
+    { src: "team-cmb.webp", alt: "CM.B大佬群" }
+];
+
+const SPLASH_MAX_MS = 1800;
 
 const RATES = {
     hatch: {
@@ -913,6 +925,140 @@ class PartnerCalculator {
     }
 }
 
+function setupSplash() {
+    const splash = document.getElementById("splash");
+
+    if (!splash) {
+        return;
+    }
+
+    const remove = () => splash.remove();
+
+    splash.addEventListener("animationend", (event) => {
+        // logo 的淡入動畫也會冒泡上來，只處理覆蓋層自己的淡出
+        if (event.target === splash) {
+            remove();
+        }
+    });
+    splash.addEventListener("click", remove);
+    setTimeout(remove, SPLASH_MAX_MS);
+}
+
+function setupLogoDialog() {
+    const dialog = document.getElementById("logoDialog");
+    const panel = document.getElementById("logoPanel");
+    const image = document.getElementById("mkImg");
+    const spots = document.getElementById("logoSpots");
+    const hint = document.getElementById("logoHint");
+    const tabList = document.getElementById("logoTabs");
+    const tabs = [...tabList.querySelectorAll("[role=tab]")];
+
+    // index：-1 顯示 logo，0～3 顯示對應隊伍截圖
+    const showTeam = (index) => {
+        const isTeam = index >= 0;
+        const view = isTeam ? TEAM_VIEWS[index] : LOGO_VIEW;
+
+        image.src = view.src;
+        image.alt = view.alt;
+        panel.classList.toggle("is-team", isTeam);
+        spots.hidden = isTeam;
+        hint.classList.toggle("is-hidden", isTeam);
+
+        tabs.forEach((tab) => {
+            const selected = Number(tab.dataset.team) === index;
+
+            tab.setAttribute("aria-selected", String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+
+            if (selected) {
+                panel.setAttribute("aria-labelledby", tab.id);
+            }
+        });
+    };
+
+    document.querySelectorAll("[data-open-logo]").forEach((button) => {
+        button.addEventListener("click", () => {
+            showTeam(-1);
+            dialog.showModal();
+        });
+    });
+
+    spots.addEventListener("click", (event) => {
+        const spot = event.target.closest("[data-team]");
+
+        if (spot) {
+            const index = Number(spot.dataset.team);
+
+            showTeam(index);
+            // 熱區隱藏後焦點會遺失，移到對應的切換按鈕
+            tabs[index + 1].focus({ preventScroll: true });
+        }
+    });
+
+    tabList.addEventListener("click", (event) => {
+        const tab = event.target.closest("[data-team]");
+
+        if (tab) {
+            showTeam(Number(tab.dataset.team));
+        }
+    });
+
+    tabList.addEventListener("keydown", (event) => {
+        const current = tabs.indexOf(event.target);
+        const next = {
+            ArrowRight: (current + 1) % tabs.length,
+            ArrowLeft: (current - 1 + tabs.length) % tabs.length,
+            Home: 0,
+            End: tabs.length - 1
+        }[event.key];
+
+        if (current < 0 || next === undefined) {
+            return;
+        }
+
+        event.preventDefault();
+        showTeam(Number(tabs[next].dataset.team));
+        tabs[next].focus();
+    });
+
+    document.getElementById("logoCloseBtn").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => {
+        // close 事件會延到下一個畫面才觸發，若期間已重新開啟就不重設
+        if (!dialog.open) {
+            showTeam(-1);
+        }
+    });
+
+    // Safari 尚未支援 closedby="any"，自行處理點背景關閉
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+        dialog.addEventListener("click", (event) => {
+            if (event.target !== dialog) {
+                return;
+            }
+
+            const rect = dialog.getBoundingClientRect();
+            const inside = event.clientX >= rect.left && event.clientX <= rect.right
+                && event.clientY >= rect.top && event.clientY <= rect.bottom;
+
+            if (!inside) {
+                dialog.close();
+            }
+        });
+    }
+
+    const preload = () => TEAM_VIEWS.forEach(({ src }) => {
+        new Image().src = src;
+    });
+
+    if (document.readyState === "complete") {
+        preload();
+    } else {
+        window.addEventListener("load", preload, { once: true });
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+    setupSplash();
+    setupLogoDialog();
     new PartnerCalculator();
 });
