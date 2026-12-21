@@ -184,6 +184,15 @@ class PartnerCalculator {
             : fallback;
     }
 
+    // 空白視為未設定，恢復該關卡的預設目標
+    parseTarget(value, defaultValue) {
+        if (value === "") {
+            return defaultValue;
+        }
+
+        return Math.max(1, this.numberValue(value, defaultValue));
+    }
+
     escapeHtml(value) {
         return String(value)
             .replaceAll("&", "&amp;")
@@ -831,7 +840,7 @@ class PartnerCalculator {
     }
 
     updateTarget(key, input, defaultValue) {
-        this.appData.targets[key] = Math.max(1, this.numberValue(input.value, defaultValue));
+        this.appData.targets[key] = this.parseTarget(input.value, defaultValue);
 
         this.renderMode();
         this.renderMembers();
@@ -875,6 +884,36 @@ class PartnerCalculator {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(this.appData));
     }
 
+    // 所有數字欄位共用的輸入行為；parse 為該欄位原本的驗證規則
+    bindNumberInput(input, parse, onInput) {
+        const selectZero = () => {
+            if (input.value === "0") {
+                input.select();
+            }
+        };
+
+        // 編輯途中允許空白，完成輸入後才顯示實際採用的數值
+        const normalize = () => {
+            input.value = parse(input.value);
+        };
+
+        input.addEventListener("focus", selectZero);
+        // 滑鼠點擊會在 focus 之後重設游標，需再選取一次
+        input.addEventListener("click", selectZero);
+
+        input.addEventListener("input", (event) => {
+            // 刪除時不處理，否則把 100 改成 200（先刪掉 1）會連後面的 0 一起消失
+            if (!event.inputType?.startsWith("delete") && /^0+\d/.test(input.value)) {
+                input.value = input.value.replace(/^0+(?=\d)/, "");
+            }
+
+            onInput();
+        });
+
+        input.addEventListener("change", normalize);
+        input.addEventListener("blur", normalize);
+    }
+
     bindEvents() {
         this.els.languageSelect.addEventListener("change", () => {
             this.setLanguage(this.els.languageSelect.value);
@@ -889,27 +928,26 @@ class PartnerCalculator {
             });
         });
 
-        this.els.hatchTarget.addEventListener("input", () => {
-            this.updateTarget("hatch", this.els.hatchTarget, DEFAULT_DATA.targets.hatch);
-        });
+        ["hatch", "farm", "goldHatch", "goldFarm"].forEach((key) => {
+            const input = this.els[`${key}Target`];
+            const defaultValue = DEFAULT_DATA.targets[key];
 
-        this.els.farmTarget.addEventListener("input", () => {
-            this.updateTarget("farm", this.els.farmTarget, DEFAULT_DATA.targets.farm);
-        });
-
-        this.els.goldHatchTarget.addEventListener("input", () => {
-            this.updateTarget("goldHatch", this.els.goldHatchTarget, DEFAULT_DATA.targets.goldHatch);
-        });
-
-        this.els.goldFarmTarget.addEventListener("input", () => {
-            this.updateTarget("goldFarm", this.els.goldFarmTarget, DEFAULT_DATA.targets.goldFarm);
+            this.bindNumberInput(
+                input,
+                (value) => this.parseTarget(value, defaultValue),
+                () => this.updateTarget(key, input, defaultValue)
+            );
         });
 
         [
             this.els.selfScoreInput,
             this.els.friendScoreInput
         ].forEach((input) => {
-            input.addEventListener("input", () => this.autoSaveDetail());
+            this.bindNumberInput(
+                input,
+                (value) => this.numberValue(value, 0),
+                () => this.autoSaveDetail()
+            );
         });
 
         this.els.closeDetailBtn.addEventListener("click", () => this.closeDetail());
