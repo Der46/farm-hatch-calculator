@@ -136,23 +136,38 @@ button {
 /* ---------- 標題 ---------- */
 
 .title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+}
+
+.title-name {
+    flex: 1 1 0;
     display: grid;
     justify-items: center;
-    margin: 0 0 16px;
+    min-width: 0;
 }
 
 .title {
-    margin: 4px 0 0;
+    margin: 0;
     color: var(--coin);
-    font-size: clamp(30px, 9vw, 40px);
+    font-size: clamp(22px, 7vw, 32px);
     font-weight: 900;
     line-height: 1.15;
     letter-spacing: 0.04em;
     text-align: center;
+    text-wrap: balance;
     overflow-wrap: anywhere;
-    -webkit-text-stroke: 6px var(--ink);
+    -webkit-text-stroke: 5px var(--ink);
     paint-order: stroke fill;
-    text-shadow: 0 5px 0 var(--ink), 0 10px 18px rgba(0, 0, 0, 0.4);
+    text-shadow: 0 4px 0 var(--ink), 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* 非中文名稱較長，縮小字級避免折成太多行 */
+html:not(:lang(zh)) .title {
+    font-size: clamp(18px, 5vw, 24px);
+    letter-spacing: 0;
 }
 
 /* 浮水印徽章：暮紫長方形＋金邊金字，微微右傾 */
@@ -160,16 +175,17 @@ button {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin: 14px 0 0;
-    padding: 6px 18px 7px;
+    margin: 9px 0 0;
+    padding: 4px 12px 5px;
     border: 1.5px solid rgba(255, 200, 61, 0.75);
     border-radius: 6px;
     color: var(--coin-light);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 900;
     line-height: 1.2;
     letter-spacing: 0.08em;
     text-align: center;
+    word-break: keep-all;
     overflow-wrap: anywhere;
     text-shadow: 0 1px 0 rgba(20, 6, 32, 0.6);
     background:
@@ -194,19 +210,67 @@ button {
     text-shadow: 0 0 6px rgba(255, 200, 61, 0.55);
 }
 
-.language-select {
-    justify-self: end;
-    min-height: 36px;
+.home-link,
+.language-picker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
     border: 1.5px solid rgba(255, 243, 212, 0.28);
     border-radius: 999px;
-    padding: 6px 30px 6px 14px;
     color: var(--parchment);
-    font-size: max(1rem, 1em);
+    font-size: 15px;
     font-weight: 700;
-    background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff3d4' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center,
-        rgba(255, 255, 255, 0.08);
-    appearance: none;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.home-link {
+    padding: 0 14px 0 11px;
+    text-decoration: none;
+}
+
+.language-picker {
+    position: relative;
+    padding: 0 12px;
+}
+
+.home-link:hover,
+.language-picker:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.language-picker:focus-within {
+    box-shadow: var(--ring);
+}
+
+.home-link svg,
+.language-picker svg {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.language-short {
+    display: none;
+}
+
+/* 按鈕顯示目前語言（手機用短名稱）；select 透明蓋在上面，點開是完整清單。
+   字級 16px 以上，避免 iOS 點選時放大頁面 */
+.language-select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    font-size: 16px;
+    opacity: 0;
+    cursor: pointer;
 }
 
 .language-select option {
@@ -1148,6 +1212,37 @@ dialog::backdrop {
     margin-top: 14px;
 }
 
+/* 手機頁首：語言用短名稱；回首頁按鈕只留圖示，文字給螢幕報讀 */
+@media (max-width: 600px) {
+    .language-full {
+        display: none;
+    }
+
+    .language-short {
+        display: inline;
+    }
+
+    .title-credit {
+        gap: 5px;
+        padding-inline: 8px;
+        font-size: 12px;
+        letter-spacing: 0;
+    }
+
+    .home-link {
+        padding: 0;
+    }
+
+    .home-link span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
 /* 行動裝置響應式調整 */
 @media (max-width: 430px) {
     .app,
@@ -1195,6 +1290,10 @@ dialog::backdrop {
 }
 
 @media (max-width: 340px) {
+    .title-credit-star {
+        display: none;
+    }
+
     .field-grid,
     .score-row,
     .calc-result-grid {

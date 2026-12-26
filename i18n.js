@@ -14,39 +14,48 @@ export const SUPPORTED_LANGS = [
 
 export const LANGUAGE_META = {
     "zh-Hant": {
-        label: "繁體中文",
+        label: "中文",
+        short: "中文",
         locale: "zh-Hant-TW"
     },
     en: {
         label: "English",
+        short: "EN",
         locale: "en-US"
     },
     vi: {
         label: "Tiếng Việt",
+        short: "VI",
         locale: "vi-VN"
     },
     ja: {
         label: "日本語",
+        short: "JA",
         locale: "ja-JP"
     },
     ko: {
         label: "한국어",
+        short: "KO",
         locale: "ko-KR"
     },
     th: {
         label: "ไทย",
+        short: "TH",
         locale: "th-TH"
     },
     id: {
-        label: "Indonesia",
+        label: "Bahasa Indonesia",
+        short: "ID",
         locale: "id-ID"
     },
     es: {
         label: "Español",
+        short: "ES",
         locale: "es-ES"
     },
     "pt-BR": {
-        label: "Português BR",
+        label: "Português",
+        short: "PT",
         locale: "pt-BR"
     }
 };
@@ -54,7 +63,8 @@ export const LANGUAGE_META = {
 export const I18N = {
     "zh-Hant": {
         app: {
-            documentTitle: "耕種孵化夥伴計算機",
+            documentTitle: "耕種孵化計算機",
+            home: "首頁",
             footerBefore: "Copyright © {year}",
             footerAfter: "製作",
             credit: "大佬群製作",
@@ -136,7 +146,8 @@ export const I18N = {
 
     en: {
         app: {
-            documentTitle: "Partner Calculator",
+            documentTitle: "Farm & Hatch Calculator",
+            home: "Home",
             footerBefore: "Copyright © {year} Made by",
             footerAfter: "",
             credit: "Made by 大佬群",
@@ -218,7 +229,8 @@ export const I18N = {
 
     vi: {
         app: {
-            documentTitle: "Máy tính Đồng Đội",
+            documentTitle: "Máy tính trồng trọt & ấp trứng",
+            home: "Trang chủ",
             footerBefore: "Copyright © {year} Thực hiện bởi",
             footerAfter: "",
             credit: "Thực hiện bởi 大佬群",
@@ -300,7 +312,8 @@ export const I18N = {
 
     ja: {
         app: {
-            documentTitle: "パートナー計算機",
+            documentTitle: "農場・孵化計算機",
+            home: "ホーム",
             footerBefore: "Copyright © {year}",
             footerAfter: "制作",
             credit: "大佬群制作",
@@ -382,7 +395,8 @@ export const I18N = {
 
     ko: {
         app: {
-            documentTitle: "파트너 계산기",
+            documentTitle: "농장・부화 계산기",
+            home: "홈",
             footerBefore: "Copyright © {year}",
             footerAfter: "제작",
             credit: "大佬群 제작",
@@ -464,7 +478,8 @@ export const I18N = {
 
     th: {
         app: {
-            documentTitle: "เครื่องคิดเลขพาร์ทเนอร์",
+            documentTitle: "เครื่องคำนวณปลูกและฟักไข่",
+            home: "หน้าแรก",
             footerBefore: "Copyright © {year} จัดทำโดย",
             footerAfter: "",
             credit: "จัดทำโดย 大佬群",
@@ -546,7 +561,8 @@ export const I18N = {
 
     id: {
         app: {
-            documentTitle: "Kalkulator Partner",
+            documentTitle: "Kalkulator Tanam & Tetas",
+            home: "Beranda",
             footerBefore: "Copyright © {year} Dibuat oleh",
             footerAfter: "",
             credit: "Dibuat oleh 大佬群",
@@ -628,7 +644,8 @@ export const I18N = {
 
     es: {
         app: {
-            documentTitle: "Calculadora de Socios",
+            documentTitle: "Calculadora de cultivo e incubación",
+            home: "Inicio",
             footerBefore: "Copyright © {year} Creado por",
             footerAfter: "",
             credit: "Creado por 大佬群",
@@ -710,7 +727,8 @@ export const I18N = {
 
     "pt-BR": {
         app: {
-            documentTitle: "Calculadora de Parceiros",
+            documentTitle: "Calculadora de cultivo e incubação",
+            home: "Início",
             footerBefore: "Copyright © {year} Criado por",
             footerAfter: "",
             credit: "Criado por 大佬群",

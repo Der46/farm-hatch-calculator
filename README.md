@@ -1,4 +1,4 @@
-# 耕種孵化夥伴計算機
+# 耕種孵化計算機
 
 給玩家用的「孵化 / 耕種夥伴」分數與代幣計算工具。輸入自己與每位隊友的分數，就能看到每位夥伴的完成進度、還差多少分，以及需要投入多少代幣。
 
@@ -21,7 +21,8 @@
   - 孵化：坐在石台上的綠色傘蜥（紫色頸傘、大眼睛）
   - 耕種：種在圖騰花盆裡的食人花（粉紅厚唇大笑）
   - 黃金模式會自動換成金色配色並加上發光效果
-- **多國語言**：繁體中文、English、Tiếng Việt、日本語、한국어、ไทย、Indonesia、Español、Português BR。
+- **多國語言**：中文、English、Tiếng Việt、日本語、한국어、ไทย、Bahasa Indonesia、Español、Português。語言與其他攻略頁共用（`localStorage` 的 `coin999_lang`，只在手動切換時寫入）。
+- **回首頁**：頁首左側的房子按鈕回到 [coin-schedule](https://der46.github.io/coin-schedule/) 首頁。
 - **大佬群 Logo**：開啟網頁時播放開場動畫；點標題下方的徽章或頁尾「大佬群」可開啟 Logo 視窗，查看四個隊伍的截圖。
 - **本機保存**：所有設定與分數自動存到 `localStorage`，可用「重置所有設定」一鍵恢復預設值並回到耕種頁面。
 
@@ -75,7 +76,7 @@ python -m http.server 8000
 - **調整換算比例或預設目標**：修改 `app.js` 的 `RATES` 與 `DEFAULT_DATA.targets`。
 - **修改角色造型**：`app.js` 的 `getLizardSvg()`（孵化）與 `getPlantSvg()`（耕種），各自有一般與黃金兩組配色。
 - **快取版本**：修改 CSS / JS 後，請同步更新 `index.html` 與 `app.js`（import `i18n.js`）的 `?v=` 版本號，讓使用者立即載入新檔案。
-- **本機資料 key**：`farm_hatch_partner_calc_v10`，若資料結構有不相容變更可更換 key。
+- **本機資料 key**：`farm_hatch_partner_calc_v10`（裡面的 `lang` 是舊版語言設定，只在沒有 `coin999_lang` 時讀取），若資料結構有不相容變更可更換 key。
 
 ## 製作
 

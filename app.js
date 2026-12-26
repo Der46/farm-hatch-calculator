@@ -3,9 +3,12 @@ import {
     SUPPORTED_LANGS,
     LANGUAGE_META,
     I18N
-} from "./i18n.js?v=20261215b";
+} from "./i18n.js?v=20261226a";
 
 const STORAGE_KEY = "farm_hatch_partner_calc_v10";
+
+// 全站（所有攻略頁）共用的語言設定，只在使用者手動切換時寫入
+const SHARED_LANG_KEY = "coin999_lang";
 
 const LOGO_VIEW = { src: "mark.webp", alt: "大佬群" };
 
@@ -70,7 +73,6 @@ const RESET_MODE = "farm";
 
 const DEFAULT_DATA = {
     mode: "hatch",
-    lang: DEFAULT_LANG,
     self: {
         name: "",
         score: 0
@@ -108,6 +110,7 @@ const DEFAULT_DATA = {
 class PartnerCalculator {
     constructor() {
         this.appData = this.loadData();
+        this.lang = this.getInitialLang();
         this.editingMemberId = null;
         this.saveTimer = null;
 
@@ -119,6 +122,8 @@ class PartnerCalculator {
     getElements() {
         return {
             languageSelect: document.getElementById("languageSelect"),
+            languageFull: document.getElementById("languageFull"),
+            languageShort: document.getElementById("languageShort"),
 
             pageTitle: document.getElementById("pageTitle"),
             modeButtons: document.querySelectorAll(".mode-btn"),
@@ -164,8 +169,6 @@ class PartnerCalculator {
     }
 
     init() {
-        this.appData.lang = this.normalizeLang(this.appData.lang);
-
         this.setupLanguageOptions();
         this.bindEvents();
 
@@ -202,18 +205,39 @@ class PartnerCalculator {
             .replaceAll("'", "&#039;");
     }
 
-    normalizeLang(lang) {
-        if (lang === "zh-TW") {
+    // 對應到本頁支援的語言代碼；不支援時回傳 null
+    matchLang(lang) {
+        const code = String(lang || "");
+
+        if (/^zh/i.test(code)) {
             return "zh-Hant";
         }
 
-        return SUPPORTED_LANGS.includes(lang)
-            ? lang
-            : DEFAULT_LANG;
+        if (/^pt/i.test(code)) {
+            return "pt-BR";
+        }
+
+        return SUPPORTED_LANGS.includes(code) ? code : null;
+    }
+
+    readSharedLang() {
+        try {
+            return this.matchLang(localStorage.getItem(SHARED_LANG_KEY));
+        } catch {
+            return null;
+        }
+    }
+
+    // appData.lang 是舊版存在本機資料裡的語言，只讀不再更新
+    getInitialLang() {
+        return this.matchLang(new URLSearchParams(location.search).get("lang"))
+            || this.readSharedLang()
+            || this.matchLang(this.appData.lang)
+            || DEFAULT_LANG;
     }
 
     getLang() {
-        return this.normalizeLang(this.appData.lang);
+        return this.lang;
     }
 
     getLocale() {
@@ -274,6 +298,8 @@ class PartnerCalculator {
         document.documentElement.lang = lang;
         document.title = this.t("app.documentTitle");
         this.els.languageSelect.value = lang;
+        this.els.languageFull.textContent = LANGUAGE_META[lang].label;
+        this.els.languageShort.textContent = LANGUAGE_META[lang].short;
 
         document.querySelectorAll("[data-i18n]").forEach((node) => {
             const key = node.dataset.i18n;
@@ -289,12 +315,23 @@ class PartnerCalculator {
     }
 
     setLanguage(lang) {
-        const normalized = this.normalizeLang(lang);
+        this.lang = lang;
 
-        this.appData.lang = normalized;
-        this.applyI18n();
+        try {
+            localStorage.setItem(SHARED_LANG_KEY, lang === "pt-BR" ? "pt" : lang);
+        } catch {
+            // 無法儲存時仍可切換本次顯示的語言
+        }
+
+        // 移除網址的 ?lang=，避免重新整理後蓋掉剛選的語言
+        const url = new URL(location.href);
+
+        if (url.searchParams.has("lang")) {
+            url.searchParams.delete("lang");
+            history.replaceState(history.state, "", url);
+        }
+
         this.render();
-        this.saveData();
     }
 
     loadData() {
@@ -311,7 +348,6 @@ class PartnerCalculator {
             return {
                 ...defaults,
                 ...parsed,
-                lang: this.normalizeLang(parsed.lang),
                 self: {
                     ...defaults.self,
                     ...(parsed.self || {}),
@@ -867,13 +903,13 @@ class PartnerCalculator {
             return;
         }
 
-        const currentLang = this.getLang();
+        const savedLang = this.appData.lang;
 
         clearTimeout(this.saveTimer);
         localStorage.removeItem(STORAGE_KEY);
 
         this.appData = this.clone(DEFAULT_DATA);
-        this.appData.lang = currentLang;
+        this.appData.lang = savedLang;
         this.appData.mode = RESET_MODE;
 
         this.editingMemberId = null;
@@ -955,6 +991,16 @@ class PartnerCalculator {
         this.els.clearAllBtn.addEventListener("click", () => this.clearAllData());
         this.els.detailPage.addEventListener("close", () => this.handleDetailClosed());
         this.els.confirmDialog.addEventListener("close", () => this.handleConfirmClosed());
+
+        // 按「上一頁」從瀏覽器快取回來時，套用在其他頁面改過的語言
+        window.addEventListener("pageshow", (event) => {
+            const lang = event.persisted && this.readSharedLang();
+
+            if (lang && lang !== this.lang) {
+                this.lang = lang;
+                this.render();
+            }
+        });
 
         window.addEventListener("beforeunload", () => {
             if (this.editingMemberId) {

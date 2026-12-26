@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>耕種孵化夥伴計算機</title>
+    <title>耕種孵化計算機</title>
     <!-- Link preview: blank description so chat apps don't scrape page text -->
     <meta name="description" content="&#8203;">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="耕種孵化夥伴計算機">
+    <meta property="og:title" content="耕種孵化計算機">
     <meta property="og:description" content="&#8203;">
     <meta name="twitter:card" content="summary">
 
@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Chiron+GoRound+TC:wght@500;700;900&display=swap">
-    <link rel="stylesheet" href="./style.css?v=20261215b">
+    <link rel="stylesheet" href="./style.css?v=20261226a">
 </head>
 
 <body>
@@ -28,14 +28,31 @@
 
     <div class="app">
         <header class="title-row">
-            <select id="languageSelect" class="language-select" aria-label="Language"></select>
+            <a class="home-link" href="https://der46.github.io/coin-schedule/">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+                </svg>
+                <span data-i18n="app.home">首頁</span>
+            </a>
 
-            <h1 class="title" id="pageTitle">孵化夥伴</h1>
-            <button class="title-credit" type="button" aria-haspopup="dialog" data-open-logo>
-                <span class="title-credit-star" aria-hidden="true">★</span>
-                <span data-i18n="app.credit">大佬群製作</span>
-                <span class="title-credit-star" aria-hidden="true">★</span>
-            </button>
+            <div class="title-name">
+                <h1 class="title" id="pageTitle">孵化夥伴</h1>
+                <button class="title-credit" type="button" aria-haspopup="dialog" data-open-logo>
+                    <span class="title-credit-star" aria-hidden="true">★</span>
+                    <span data-i18n="app.credit">大佬群製作</span>
+                    <span class="title-credit-star" aria-hidden="true">★</span>
+                </button>
+            </div>
+
+            <label class="language-picker">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3 12h18M12 3c5 5.5 5 12.5 0 18c-5-5.5-5-12.5 0-18z" />
+                </svg>
+                <span class="language-full" id="languageFull" aria-hidden="true">中文</span>
+                <span class="language-short" id="languageShort" aria-hidden="true">中文</span>
+                <select id="languageSelect" class="language-select" aria-label="Language"></select>
+            </label>
         </header>
 
         <main>
@@ -243,7 +260,7 @@
         </div>
     </dialog>
 
-    <script type="module" src="./app.js?v=20261221a"></script>
+    <script type="module" src="./app.js?v=20261226a"></script>
 </body>
 
 </html>
