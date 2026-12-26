@@ -741,6 +741,11 @@ footer p {
     border-radius: 4px;
 }
 
+/* 頁尾「相關工具」（/coin-schedule/tools.js 產生）：頁尾字色偏淡，連結要更清楚 */
+footer .related-tools {
+    color: rgba(255, 243, 212, 0.9);
+}
+
 .dev-contact {
     display: grid;
     justify-items: center;
